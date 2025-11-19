@@ -1,0 +1,135 @@
+.about {
+  background: var(--darker-bg);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+.image-frame {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, var(--primary), #00b4d8);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.image-frame::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, var(--primary), transparent 30%);
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  100% { transform: rotate(360deg); }
+}
+
+.placeholder-about {
+  width: 380px;
+  height: 380px;
+  background: var(--darker-bg);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+}
+
+.placeholder-about i {
+  font-size: 100px;
+  color: var(--primary);
+}
+
+.about-text h3 {
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: var(--gray);
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+.about-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.detail-item span {
+  color: var(--white);
+}
+
+@media (max-width: 968px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .image-frame {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .placeholder-about {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .about-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-frame {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .placeholder-about {
+    width: 230px;
+    height: 230px;
+  }
+  
+  .about-text h3 {
+    font-size: 24px;
+  }
+}
